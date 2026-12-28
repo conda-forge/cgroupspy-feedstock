@@ -21,7 +21,8 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=40.8
+    - wheel
   run:
     - python >=${{ python_min }}
 
@@ -30,7 +31,9 @@ tests:
       imports:
         - cgroupspy
       pip_check: true
-      python_version: ${{ python_min }}
+      python_version:
+        - ${{ python_min }}
+        - "*"
 
 about:
   license: BSD-3-Clause
