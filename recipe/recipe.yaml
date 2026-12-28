@@ -1,0 +1,51 @@
+schema_version: 1
+
+context:
+  name: cgroupspy
+  version: "0.3.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/cgroupspy-${{ version }}.tar.gz
+  sha256: de90c7e1fc8994b8e4ca0141a6708d6ec43e63fc50b72bb0b3e1a3cb6fb7773e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - cgroupspy
+      pip_check: true
+      python_version: ${{ python_min }}
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python library for managing cgroups
+  description: |
+    Python library for managing cgroups
+
+    The library provides a pythonic way to manage and represent cgroups.
+    It provides interfaces that convert python objects to cgroups
+    compatible strings and vise versa.
+  homepage: https://github.com/cloudsigma/cgroupspy
+  repository: https://github.com/cloudsigma/cgroupspy
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - sodre
