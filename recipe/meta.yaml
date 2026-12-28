@@ -1,18 +1,18 @@
 {% set name = "cgroupspy" %}
-{% set version = "0.2.3" %}
+{% set version = "0.3.1" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/cgroupspy-{{ version }}.tar.gz
-  sha256: 8ee941c7ab9234a0b17a81b0b26487f7f1031f78b7a24cdd8eed1b5fa5970496
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/cgroupspy-{{ version }}.tar.gz
+  sha256: de90c7e1fc8994b8e4ca0141a6708d6ec43e63fc50b72bb0b3e1a3cb6fb7773e
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
 
 requirements:
   host:
