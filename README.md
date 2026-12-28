@@ -17,7 +17,6 @@ The library provides a pythonic way to manage and represent cgroups.
 It provides interfaces that convert python objects to cgroups
 compatible strings and vise versa.
 
-
 Current build status
 ====================
 
