@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: cgroupspy
-  version: "0.3.1"
+  version: "1.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/cgroupspy-${{ version }}.tar.gz
-  sha256: de90c7e1fc8994b8e4ca0141a6708d6ec43e63fc50b72bb0b3e1a3cb6fb7773e
+  sha256: abd817ed0fd5a1f9b370a4b86d0c25f148bfaab44109f47ada14079ae6e3c330
 
 build:
   number: 0
